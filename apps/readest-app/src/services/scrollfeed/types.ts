@@ -1,8 +1,9 @@
 /**
  * Scroll feed — a chapter condensed into swipeable cards.
  *
- * The cards read in order and together cover the whole chapter (about a third
- * of its length). What a card is made of follows the book's style: a novel is
+ * The cards read in order and together cover the whole chapter (about 40% of
+ * its length, cutting reading effort by 60% without losing its essence). What a
+ * card is made of follows the book's style: a novel is
  * retold as one continuous story, a technical book as its core concepts, a
  * self-help book as its techniques. A card may also carry one short VERBATIM
  * line from the author.
@@ -12,8 +13,9 @@ import type { FeedStyle } from './genre';
 // Bumped when the card shape or the generation style changes. Cached feeds of
 // another format are regenerated instead of shown (v1 was beat + excerpt; v2
 // kept a third of a chapter and flattened its voice; v3 kept half and copied
-// much of the book; v4 retold 40% in its own words, v5 retells 60%).
-export const FEED_FORMAT = 5;
+// much of the book; v4 retold 40% in its own words; v5 retold 60%; v6 retells
+// 40% with essence-focused, low-effort prompts).
+export const FEED_FORMAT = 6;
 
 export interface FeedCard {
   // `${chapterIdx}-${ordinal}` — stable across regeneration of other chapters,

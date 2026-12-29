@@ -20,18 +20,16 @@ const chapterText = `
 `;
 
 describe('targetCardCount', () => {
-  // Sized for 5:3 retelling. Each card carries roughly 100 words, so a
-  // 6000-word chapter needs ~35 cards to retain 60% of it. At 900 and then 300
-  // words per card, readers felt they were missing the chapter; at 200 the book
-  // itself came back, before retellings were checked for copying.
-  test('scales with chapter length at about one card per 170 words', () => {
-    expect(targetCardCount('word '.repeat(6000))).toBe(35);
-    expect(targetCardCount('word '.repeat(1700))).toBe(10);
+  // Sized for 5:2 retelling. Each card carries roughly 100 words, so a
+  // 6000-word chapter needs ~24 cards to retain 40% of it (60% less reading).
+  test('scales with chapter length at about one card per 250 words', () => {
+    expect(targetCardCount('word '.repeat(6000))).toBe(24);
+    expect(targetCardCount('word '.repeat(2500))).toBe(10);
   });
 
   test('gives a chapter in a script without spaces its full share', () => {
-    expect(targetCardCount('爱'.repeat(12000))).toBe(35);
-    expect(targetCardCount('อ'.repeat(24000))).toBe(35);
+    expect(targetCardCount('爱'.repeat(12000))).toBe(24);
+    expect(targetCardCount('อ'.repeat(24000))).toBe(24);
   });
 
   // Three cards minimum made a 150-word page into ~120 words of cards: not a
@@ -40,7 +38,7 @@ describe('targetCardCount', () => {
   test('scales down to a single card for short text and stays finite for huge ones', () => {
     expect(targetCardCount('word '.repeat(50))).toBe(1);
     expect(targetCardCount('word '.repeat(150))).toBe(1);
-    expect(targetCardCount('word '.repeat(600))).toBe(4);
+    expect(targetCardCount('word '.repeat(600))).toBe(2);
     expect(targetCardCount('word '.repeat(500000))).toBe(40);
   });
 
@@ -174,17 +172,17 @@ describe('retoldText', () => {
 });
 
 describe('isSparse', () => {
-  const chapter = 'word '.repeat(2200); // target 13
+  const chapter = 'word '.repeat(2200); // target 9
 
   test('a chapter that yielded under half its target cards is sparse', () => {
     expect(isSparse(0, chapter)).toBe(true);
     expect(isSparse(1, chapter)).toBe(true);
-    expect(isSparse(6, chapter)).toBe(true);
+    expect(isSparse(4, chapter)).toBe(true);
   });
 
   test('a chapter at or above half its target is usable', () => {
-    expect(isSparse(7, chapter)).toBe(false);
-    expect(isSparse(11, chapter)).toBe(false);
+    expect(isSparse(5, chapter)).toBe(false);
+    expect(isSparse(9, chapter)).toBe(false);
   });
 
   test('an empty chapter is never sparse — there was nothing to condense', () => {

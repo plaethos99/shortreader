@@ -55,11 +55,12 @@ interface StyleSpec {
 
 const headedFields = (kind: string, labels: string): string => `- "label": ${labels}.
 - "title": the name of this ${kind}, a few words.
-- "story": one paragraph, about WORDS words, never more than MAX, explaining it
-  in plain language — what it is, why it matters, how it connects to the
-  previous card — with the author's reasoning, evidence and examples, the why as
-  well as the what. Present it as the author's teaching ("X argues...", or direct
-  explanation), with no commentary about the chapter or the reader.`;
+- "story": one paragraph, about WORDS words, never more than MAX. Lead with the
+  core takeaway, then explain it in plain, effortless language — what it is, why
+  it matters, how it connects to the previous card — with the author's reasoning,
+  evidence and examples, the why as well as the what. Present it as the author's
+  teaching ("X argues...", or direct explanation), with no commentary about the
+  chapter or the reader.`;
 
 const STYLE_SPECS: Record<FeedStyle, StyleSpec> = {
   story: {
@@ -186,10 +187,14 @@ Read together, the cards must cover the WHOLE chapter so that someone who reads
 only them misses nothing important, and comes away with what the chapter gives
 its reader, not a list of what is in it: ${spec.coverage}
 
-Write every card in your own sentences, as someone who has taken the chapter in
-and is telling it. Gather several of the book's sentences into one of your own.
-Never copy them, lightly edit them or translate them one by one; apart from a
-brief line of speech at a moment that counts, the book's words belong in "quote".
+Write every card in your own sentences — clear, direct and effortless to read —
+as someone who has taken the chapter in and is telling its essence without
+wasted words. Gather several of the book's sentences into one crisp sentence of
+your own: compress filler, tangents and redundant buildup so every line earns
+its place, while keeping the chapter's core meaning, emotional weight and
+sharpest details intact. Never copy them, lightly edit them or
+translate them one by one; apart from a brief line of speech at a moment that
+counts, the book's words belong in "quote".
 
 Each card has these parts:
 ${spec.fields.replace('WORDS', String(words)).replace('MAX', String(cardWordCeiling(words)))}

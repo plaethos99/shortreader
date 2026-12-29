@@ -20,7 +20,8 @@ import { segmentChapter } from './segments';
 // v3: half of each chapter, with its voice (v2 was an hour for the whole book).
 // v4: told in the narrator's own sentences (v3 read much of the book back out).
 // v5: 60% of each chapter, up from 40%.
-export const AUDIO_FORMAT = 5;
+// v6: 40% of each chapter (60% less listening) with essence-focused prompts.
+export const AUDIO_FORMAT = 6;
 
 // A narrator's pace: Edge voices at 1x read prose at ~150 words a minute.
 export const WORDS_PER_MINUTE = 150;
@@ -92,9 +93,10 @@ This is a condensed retelling in your own sentences: not a translation, and not
 the book read out. The text below is about
 ${sourceWords} words; the script is about ${words} words, never more than ${ceiling}:
 shorter loses the chapter, longer is just the book again. Gather several of the
-book's sentences into one of your own; never copy them, lightly edit them or
-translate them one by one. Keep every scene, motive and argument and the images
-and examples the author dwells on. Report most conversation in narration, and let
+book's sentences into one crisp sentence of your own — compress filler, tangents
+and redundant buildup so every line carries weight — and never copy them, lightly
+edit them or translate them one by one. Keep the essence of the chapter:
+every scene, motive and argument, and the images and examples the author dwells on. Report most conversation in narration, and let
 only the line or two that count be heard as speech.
 Write ${Math.max(1, Math.round(words / PARAGRAPH_WORDS))} paragraphs of 50-90 words each.
 
